@@ -141,6 +141,7 @@ You can find the number of failed pings by finding the difference between the pa
  
  
 The final value you need to find is the number of pings with a round trip time below a certain threshold. The threshold we use is 150.
+    
     PING 54.241.14.161 (54.241.14.161) 56(84) bytes of data.
     64 bytes from 54.241.14.161: icmp_seq=1 ttl=42 time=*46.7* ms
     64 bytes from 54.241.14.161: icmp_seq=2 ttl=42 time=93.0 ms
@@ -152,27 +153,32 @@ The final value you need to find is the number of pings with a round trip time b
     64 bytes from 54.241.14.161: icmp_seq=8 ttl=42 time=92.1 ms
     64 bytes from 54.241.14.161: icmp_seq=9 ttl=42 time=90.6 ms
     64 bytes from 54.241.14.161: icmp_seq=10 ttl=42 time=92.7 ms
-The bold numbers are the round trip times of each ping. As you can see all of them are below 150 so this value will be 10.
+    
+As you can see all of the RTTs are below 150 so this value will be 10.
  
 Now that we have all these values we can start calculating rValue. The formula for rValue is:
-rValue = 93.2 - I_d - I_eEff
- 
+    
+    rValue = 93.2 - I_d - I_eEff
+     
 Now we need to calculate these other values (I_d and I_eEff). The formula for I_d is:
-I_d = (0.024 * pktAverage) + (0.11 * (pktAverage-177.3) * H_of_X)
-pktAverage is the average round trip time of all the pings in a test. Our packet average is 82.345.
-So now we have
-I_d = (0.024 * 82.345) + (0.11 * (82.345-177.3) * H_of_X)
-I_d = 1.97628 + (-10.44505 * H_of_X)
- 
+    
+    I_d = (0.024 * pktAverage) + (0.11 * (pktAverage-177.3) * H_of_X)
+    pktAverage is the average round trip time of all the pings in a test. Our packet average is 82.345.
+    So now we have
+    I_d = (0.024 * 82.345) + (0.11 * (82.345-177.3) * H_of_X)
+    I_d = 1.97628 + (-10.44505 * H_of_X)
+     
 Now we need to find H_of_X:
-H_of_X = 0 if the packet average is under 177.3
-H_of_X = 1 if the packet average is over 177.3
-In our case H_of_X = 0
- 
+    
+    H_of_X = 0 if the packet average is under 177.3
+    H_of_X = 1 if the packet average is over 177.3
+    In our case H_of_X = 0
+     
 Now using H_of_X we can finish our calculation of I_d:
-I_d = 1.97628 + (-10.44505 * 0)
-I_d = 1.97628
- 
+    
+    I_d = 1.97628 + (-10.44505 * 0)
+    I_d = 1.97628
+    
 To finish calculating rValue we now need to find I_eEff:
 I_eEff = 5 + (90 * (P_n+P_b) / (P_n+P_b+10) )
  
