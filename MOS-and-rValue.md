@@ -142,7 +142,7 @@ You can find the number of failed pings by finding the difference between the pa
  
 The final value you need to find is the number of pings with a round trip time below a certain threshold. The threshold we use is 150.
     PING 54.241.14.161 (54.241.14.161) 56(84) bytes of data.
-    64 bytes from 54.241.14.161: icmp_seq=1 ttl=42 time=46.7 ms
+    64 bytes from 54.241.14.161: icmp_seq=1 ttl=42 time=*46.7* ms
     64 bytes from 54.241.14.161: icmp_seq=2 ttl=42 time=93.0 ms
     64 bytes from 54.241.14.161: icmp_seq=3 ttl=42 time=100 ms
     64 bytes from 54.241.14.161: icmp_seq=4 ttl=42 time=49.8 ms
