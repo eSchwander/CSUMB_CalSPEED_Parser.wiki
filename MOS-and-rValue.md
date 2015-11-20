@@ -106,21 +106,21 @@ The following is an example of how we can calculate MOS using the result of an i
 
 Starting Test 2: Ping West....
 
-PING 54.241.14.161 (54.241.14.161) 56(84) bytes of data.
-64 bytes from 54.241.14.161: icmp_seq=1 ttl=42 time=46.7 ms
-64 bytes from 54.241.14.161: icmp_seq=2 ttl=42 time=93.0 ms
-64 bytes from 54.241.14.161: icmp_seq=3 ttl=42 time=100 ms
-64 bytes from 54.241.14.161: icmp_seq=4 ttl=42 time=49.8 ms
-64 bytes from 54.241.14.161: icmp_seq=5 ttl=42 time=52.7 ms
-64 bytes from 54.241.14.161: icmp_seq=6 ttl=42 time=111 ms
-64 bytes from 54.241.14.161: icmp_seq=7 ttl=42 time=93.5 ms
-64 bytes from 54.241.14.161: icmp_seq=8 ttl=42 time=92.1 ms
-64 bytes from 54.241.14.161: icmp_seq=9 ttl=42 time=90.6 ms
-64 bytes from 54.241.14.161: icmp_seq=10 ttl=42 time=92.7 ms
+PING 54.241.14.161 (54.241.14.161) 56(84) bytes of data. 
+64 bytes from 54.241.14.161: icmp_seq=1 ttl=42 time=46.7 ms 
+64 bytes from 54.241.14.161: icmp_seq=2 ttl=42 time=93.0 ms 
+64 bytes from 54.241.14.161: icmp_seq=3 ttl=42 time=100 ms 
+64 bytes from 54.241.14.161: icmp_seq=4 ttl=42 time=49.8 ms 
+64 bytes from 54.241.14.161: icmp_seq=5 ttl=42 time=52.7 ms 
+64 bytes from 54.241.14.161: icmp_seq=6 ttl=42 time=111 ms 
+64 bytes from 54.241.14.161: icmp_seq=7 ttl=42 time=93.5 ms 
+64 bytes from 54.241.14.161: icmp_seq=8 ttl=42 time=92.1 ms 
+64 bytes from 54.241.14.161: icmp_seq=9 ttl=42 time=90.6 ms 
+64 bytes from 54.241.14.161: icmp_seq=10 ttl=42 time=92.7 ms 
 
---- 54.241.14.161 ping statistics ---
-10 packets transmitted, 10 received, 0% packet loss, time 9014ms
-rtt min/avg/max/mdev = 46.784/82.345/111.633/22.128 ms
+--- 54.241.14.161 ping statistics --- 
+10 packets transmitted, 10 received, 0% packet loss, time 9014ms 
+rtt min/avg/max/mdev = 46.784/82.345/111.633/22.128 ms 
  
 The values you need from the ping test are the packet average, the number of failed and successful pings, the total number of pings, and the number of pings with a round trip time under a certain threshold.
  
