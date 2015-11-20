@@ -220,4 +220,4 @@ Using rValue we can now finally calculate MOS. First of all, MOS = 0 if the rVal
     We round this to 1 decimal and get the following
     MOS = 4.2
     
-So there you go we now have the MOS value from our west ping test. This MOS is represented wMOS in the csv, which you can see is 4.2. Do this again with the east ping test and we get eMOS.
+So there you go we now have the MOS value from our west ping test. This MOS is represented wMOS in a csv, which is 4.2.
