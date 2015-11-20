@@ -126,13 +126,17 @@ The values you need from the ping test are the packet average, the number of fai
  
  
 Packet Average can be found in the final line of the ping statistics, which is at the end of a ping test. This is the line I am talking about:
+    
     rtt min/avg/max/mdev = 46.784/82.345/111.633/22.128 ms
- 
+    
 The total number of pings so far has always been 10. You can see this total in the line above the one previously mentioned:
+    
     10 packets transmitted, 10 received, 0% packet loss, time 9014ms
- 
+    
 The same line can also be used to fine the number of successful pings:
-10 packets transmitted, 10 received, 0% packet loss, time 9014ms
+        
+    10 packets transmitted, 10 received, 0% packet loss, time 9014ms
+    
 You can find the number of failed pings by finding the difference between the packets received and packets transmitted. That number is of course 0 in this case.
  
  
