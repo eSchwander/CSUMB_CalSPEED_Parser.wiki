@@ -179,39 +179,45 @@ Now using H_of_X we can finish our calculation of I_d:
     I_d = 1.97628 + (-10.44505 * 0)
     I_d = 1.97628
     
-To finish calculating rValue we now need to find I_eEff:
-I_eEff = 5 + (90 * (P_n+P_b) / (P_n+P_b+10) )
- 
+To finish calculating rValue we now need to find I_eEff:.
+    
+    I_eEff = 5 + (90 * (P_n+P_b) / (P_n+P_b+10) )
+    
 As you can see we now need P_n and P_b:
-P_n = packets lost / successful pings
-In our case no packets were lost and we have 10 successful pings so
-P_n = 0 / 10
-P_n = 0
- 
+    
+    P_n = packets lost / successful pings
+    In our case no packets were lost and we have 10 successful pings so
+    P_n = 0 / 10
+    P_n = 0
+    
 Next we will find P_b:
-P_b = ( ( 1 - P_n ) * ( 1 -  pktFd ) )
-Now we need to find pktFd.
-pktFd = number of packets below a threshold ( we found this to be 10 earlier ) divided by the number of packets sent ( 10 in our case ).
-pktFd = 10 / 10
-pktFd = 1
-With this we can now find P_b
-P_b = ( ( 1 - 0 ) * ( 1 -  1 ) )
-P_b = 0
- 
+    
+    P_b = ( ( 1 - P_n ) * ( 1 -  pktFd ) )
+    Now we need to find pktFd.
+    pktFd = number of packets below a threshold ( we found this to be 10 earlier ) divided by the number of packets sent ( 10 in our case ).
+    pktFd = 10 / 10
+    pktFd = 1
+    With this we can now find P_b
+    P_b = ( ( 1 - 0 ) * ( 1 -  1 ) )
+    P_b = 0
+    
 Now we can finish calculating I_eEff:
-I_eEff = 5 + (90 * (0+0) / (0+0+10) )
-I_eEff = 5
- 
+    
+    I_eEff = 5 + (90 * (0+0) / (0+0+10) )
+    I_eEff = 5
+    
 We can finally find our rValue:
-rValue = 93.2 - 1.97628 - 5
-rValue = 86.22372
- 
+    
+    rValue = 93.2 - 1.97628 - 5
+    rValue = 86.22372
+    
 Using rValue we can now finally calculate MOS. First of all, MOS = 0 if the rValue was lower than 0. If rValue is greater than 0, we need to follow the following folmula:
-MOS = 1 + (0.035*rValue) + (rValue * (rValue-60) * (100-rValue) * 7 * 0.000001 )
-Let's plug in our rValue
-MOS = 1 + (0.035*86.22372) + (86.22372* (86.22372-60) * (100-86.22372) * 7 * 0.000001 )
-MOS = 4.235877672160755840064
-We round this to 1 decimal and get the following
-MOS = 4.2
- 
+     
+    MOS = 1 + (0.035*rValue) + (rValue * (rValue-60) * (100-rValue) * 7 * 0.000001 )
+    Let's plug in our rValue
+    MOS = 1 + (0.035*86.22372) + (86.22372* (86.22372-60) * (100-86.22372) * 7 * 0.000001 )
+    MOS = 4.235877672160755840064
+    We round this to 1 decimal and get the following
+    MOS = 4.2
+    
 So there you go we now have the MOS value from our west ping test. This MOS is represented wMOS in the csv, which you can see is 4.2. Do this again with the east ping test and we get eMOS.
