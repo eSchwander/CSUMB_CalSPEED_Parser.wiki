@@ -104,32 +104,32 @@ This next function is used to calculate MOS and can be found at PyFiles/FilePars
 
 The following is an example of how we can calculate MOS using the result of an iperf ping test:
 
-Starting Test 2: Ping West....
-
-PING 54.241.14.161 (54.241.14.161) 56(84) bytes of data. 
-64 bytes from 54.241.14.161: icmp_seq=1 ttl=42 time=46.7 ms 
-64 bytes from 54.241.14.161: icmp_seq=2 ttl=42 time=93.0 ms 
-64 bytes from 54.241.14.161: icmp_seq=3 ttl=42 time=100 ms 
-64 bytes from 54.241.14.161: icmp_seq=4 ttl=42 time=49.8 ms 
-64 bytes from 54.241.14.161: icmp_seq=5 ttl=42 time=52.7 ms 
-64 bytes from 54.241.14.161: icmp_seq=6 ttl=42 time=111 ms 
-64 bytes from 54.241.14.161: icmp_seq=7 ttl=42 time=93.5 ms 
-64 bytes from 54.241.14.161: icmp_seq=8 ttl=42 time=92.1 ms 
-64 bytes from 54.241.14.161: icmp_seq=9 ttl=42 time=90.6 ms 
-64 bytes from 54.241.14.161: icmp_seq=10 ttl=42 time=92.7 ms 
-
---- 54.241.14.161 ping statistics --- 
-10 packets transmitted, 10 received, 0% packet loss, time 9014ms 
-rtt min/avg/max/mdev = 46.784/82.345/111.633/22.128 ms 
+    Starting Test 2: Ping West....
+    
+    PING 54.241.14.161 (54.241.14.161) 56(84) bytes of data. 
+    64 bytes from 54.241.14.161: icmp_seq=1 ttl=42 time=46.7 ms 
+    64 bytes from 54.241.14.161: icmp_seq=2 ttl=42 time=93.0 ms 
+    64 bytes from 54.241.14.161: icmp_seq=3 ttl=42 time=100 ms 
+    64 bytes from 54.241.14.161: icmp_seq=4 ttl=42 time=49.8 ms 
+    64 bytes from 54.241.14.161: icmp_seq=5 ttl=42 time=52.7 ms 
+    64 bytes from 54.241.14.161: icmp_seq=6 ttl=42 time=111 ms 
+    64 bytes from 54.241.14.161: icmp_seq=7 ttl=42 time=93.5 ms 
+    64 bytes from 54.241.14.161: icmp_seq=8 ttl=42 time=92.1 ms 
+    64 bytes from 54.241.14.161: icmp_seq=9 ttl=42 time=90.6 ms 
+    64 bytes from 54.241.14.161: icmp_seq=10 ttl=42 time=92.7 ms 
+    
+    --- 54.241.14.161 ping statistics --- 
+    10 packets transmitted, 10 received, 0% packet loss, time 9014ms 
+    rtt min/avg/max/mdev = 46.784/82.345/111.633/22.128 ms 
  
 The values you need from the ping test are the packet average, the number of failed and successful pings, the total number of pings, and the number of pings with a round trip time under a certain threshold.
  
  
 Packet Average can be found in the final line of the ping statistics, which is at the end of a ping test. This is the line I am talking about:
-rtt min/avg/max/mdev = 46.784/82.345/111.633/22.128 ms
+    rtt min/avg/max/mdev = 46.784/82.345/111.633/22.128 ms
  
 The total number of pings so far has always been 10. You can see this total in the line above the one previously mentioned:
-10 packets transmitted, 10 received, 0% packet loss, time 9014ms
+    10 packets transmitted, 10 received, 0% packet loss, time 9014ms
  
 The same line can also be used to fine the number of successful pings:
 10 packets transmitted, 10 received, 0% packet loss, time 9014ms
@@ -137,17 +137,17 @@ You can find the number of failed pings by finding the difference between the pa
  
  
 The final value you need to find is the number of pings with a round trip time below a certain threshold. The threshold we use is 150.
-PING 54.241.14.161 (54.241.14.161) 56(84) bytes of data.
-64 bytes from 54.241.14.161: icmp_seq=1 ttl=42 time=46.7 ms
-64 bytes from 54.241.14.161: icmp_seq=2 ttl=42 time=93.0 ms
-64 bytes from 54.241.14.161: icmp_seq=3 ttl=42 time=100 ms
-64 bytes from 54.241.14.161: icmp_seq=4 ttl=42 time=49.8 ms
-64 bytes from 54.241.14.161: icmp_seq=5 ttl=42 time=52.7 ms
-64 bytes from 54.241.14.161: icmp_seq=6 ttl=42 time=111 ms
-64 bytes from 54.241.14.161: icmp_seq=7 ttl=42 time=93.5 ms
-64 bytes from 54.241.14.161: icmp_seq=8 ttl=42 time=92.1 ms
-64 bytes from 54.241.14.161: icmp_seq=9 ttl=42 time=90.6 ms
-64 bytes from 54.241.14.161: icmp_seq=10 ttl=42 time=92.7 ms
+    PING 54.241.14.161 (54.241.14.161) 56(84) bytes of data.
+    64 bytes from 54.241.14.161: icmp_seq=1 ttl=42 time=46.7 ms
+    64 bytes from 54.241.14.161: icmp_seq=2 ttl=42 time=93.0 ms
+    64 bytes from 54.241.14.161: icmp_seq=3 ttl=42 time=100 ms
+    64 bytes from 54.241.14.161: icmp_seq=4 ttl=42 time=49.8 ms
+    64 bytes from 54.241.14.161: icmp_seq=5 ttl=42 time=52.7 ms
+    64 bytes from 54.241.14.161: icmp_seq=6 ttl=42 time=111 ms
+    64 bytes from 54.241.14.161: icmp_seq=7 ttl=42 time=93.5 ms
+    64 bytes from 54.241.14.161: icmp_seq=8 ttl=42 time=92.1 ms
+    64 bytes from 54.241.14.161: icmp_seq=9 ttl=42 time=90.6 ms
+    64 bytes from 54.241.14.161: icmp_seq=10 ttl=42 time=92.7 ms
 The bold numbers are the round trip times of each ping. As you can see all of them are below 150 so this value will be 10.
  
 Now that we have all these values we can start calculating rValue. The formula for rValue is:
