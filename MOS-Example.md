@@ -29,7 +29,7 @@ The total number of pings so far has always been 10. You can see this total in t
     
     10 packets transmitted, 10 received, 0% packet loss, time 9014ms
     
-The same line can also be used to fine the number of successful pings:
+The same line can also be used to find the number of successful pings:
         
     10 packets transmitted, 10 received, 0% packet loss, time 9014ms
     
